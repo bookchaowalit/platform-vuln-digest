@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 /state*.json
 *.pem
+
+# environment files
+.env
+.env.*
+!.env.example
