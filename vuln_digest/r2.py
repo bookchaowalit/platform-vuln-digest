@@ -48,6 +48,8 @@ def main(argv=None, env=os.environ):
     try:
         if op == "get":
             try:
+                # The address is the operator's own R2 endpoint from the environment, never user input.
+                # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                 with urllib.request.urlopen(signed_request("GET", *creds), timeout=30) as resp:
                     data = resp.read()
             except urllib.error.HTTPError as exc:
@@ -58,6 +60,8 @@ def main(argv=None, env=os.environ):
                 f.write(data)
         elif op == "put":
             with open(path, "rb") as f:
+                # The address is the operator's own R2 endpoint from the environment, never user input.
+                # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                 urllib.request.urlopen(signed_request("PUT", *creds, body=f.read()), timeout=30).close()
         else:
             raise SystemExit(f"unknown operation {op}")
